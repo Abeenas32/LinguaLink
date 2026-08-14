@@ -83,7 +83,7 @@ exports.MessageService = {
             // Group by original message ID to avoid duplicates
             // Prefer messages with translatedText if userId is provided
             const messageMap = new Map();
-            messages.forEach(msg => {
+            messages.forEach((msg) => {
                 const key = msg.id; // use unique ID instead of sender+text+time
                 const existing = messageMap.get(key);
                 if (!existing) {

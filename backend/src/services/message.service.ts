@@ -1,5 +1,4 @@
 import { prisma } from "../utils/prisma";
-import { Prisma } from "@prisma/client";
 
 export const MessageService = {
   async createMessage(roomId: string, senderId: string, text: string) {
@@ -85,7 +84,7 @@ export const MessageService = {
       // Prefer messages with translatedText if userId is provided
       const messageMap = new Map<string, any>();
 
-      messages.forEach(msg => {
+      messages.forEach((msg: (typeof messages)[number]) => {
         const key = msg.id; // use unique ID instead of sender+text+time
         const existing = messageMap.get(key);
       
