@@ -13,4 +13,5 @@ exports.registerSchema = zod_1.default.object({
         .regex(/(?=.*[A-Z])/, "Password must contain at least 1 uppercase letter")
         .regex(/(?=.*\d)/, "Password must contain at least 1 number")
         .regex(/(?=.*[!@#$%^&*(),.?":{}|<>_\-\/\\])/, "Password must contain at least 1 special character"),
+    language: zod_1.default.string().trim()
 }).strict();

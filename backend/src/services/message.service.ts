@@ -1,5 +1,5 @@
-import { success } from "zod";
 import { prisma } from "../utils/prisma";
+import { Prisma } from "@prisma/client";
 
 export const MessageService = {
   async createMessage(roomId: string, senderId: string, text: string) {

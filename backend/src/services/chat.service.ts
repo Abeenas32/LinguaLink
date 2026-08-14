@@ -1,4 +1,3 @@
-import { success } from "zod";
 import { prisma } from "../utils/prisma";
 
 export const roomService = {
@@ -17,7 +16,7 @@ export const roomService = {
       
       // Check if any room has exactly the same set of users
       for (const room of candidateRooms) {
-        const roomUserIds = room.users.map(u => u.id).sort();
+        const roomUserIds = room.users.map((u: {id:string}) => u.id).sort();
         
         // Check if room has exactly the same users (same count and same IDs)
         if (roomUserIds.length === normalizedUserIds.length &&
