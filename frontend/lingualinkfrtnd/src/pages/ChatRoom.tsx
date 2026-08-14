@@ -46,9 +46,6 @@ function MessageBubble({
           }`}
       >
         <p className="text-sm leading-snug">{translatedText || text}</p>
-        {translatedText && translatedText !== text && (
-          <p className="text-[10px] mt-0.5 opacity-60 italic leading-tight">Original: {text}</p>
-        )}
       </div>
     </motion.div>
   );

@@ -1,4 +1,5 @@
 type MessageHandler = (data: WebSocketMessage) => void;
+const WS_URL=import.meta.env.VITE_WS_URL;
 
 export interface WebSocketMessage {
   type: string;
@@ -28,7 +29,7 @@ class WebSocketManager {
       this.isConnecting = true;
 
       try {
-        this.ws = new WebSocket(`ws://localhost:3000/chat?token=${token}`);
+        this.ws = new WebSocket(`${WS_URL}/chat?token=${token}`);
 
         this.ws.onopen = () => {
           console.log('[WS] Connected');

@@ -1,4 +1,5 @@
-const API_BASE = 'http://localhost:3000';
+const API_BASE = import.meta.env.VITE_API_URL;
+console.log(API_BASE);
 
 interface ApiOptions {
   method?: string;
@@ -28,6 +29,7 @@ async function api<T>(endpoint: string, options: ApiOptions = {}): Promise<T> {
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({ message: 'Network error' }));
+    // console.log(error.message);
     console.error('API Error:', {
       endpoint,
       status: response.status,

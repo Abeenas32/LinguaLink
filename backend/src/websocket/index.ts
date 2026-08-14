@@ -315,26 +315,40 @@
                   let sentViaWebSocket = false;
                   wss.clients.forEach((client) => {
                     const extClient = client as ExtendedWebSocket;
+                  
+                    console.log("📡 Checking client:", {
+                      clientUserId: extClient.userId,
+                      receiverId: receiver.id,
+                      clientRoomId: extClient.roomId,
+                      messageRoomId: msg.roomId,
+                      readyState: extClient.readyState,
+                    });
+                  
                     if (
                       extClient.userId === receiver.id &&
-                      extClient.roomId === msg.roomId &&
                       extClient.readyState === WebSocket.OPEN
                     ) {
-                      // Send with translated text IMMEDIATELY
                       extClient.send(
                         JSON.stringify({
                           type: "new-message",
                           message: {
                             ...translatedMessage,
-                            text: msg.text.trim(), // Original text
-                            translatedText: translation.success ? translation.translatedText : undefined, // Translated text shown immediately
+                            text: msg.text.trim(),
+                            translatedText: translation.success
+                              ? translation.translatedText
+                              : undefined,
                             roomId: msg.roomId,
                           },
                           translationSuccess: translation.success,
                           translationError: translation.error,
                         })
                       );
+                  
                       sentViaWebSocket = true;
+                  
+                      console.log(
+                        `🚀 Sent translated message to ${receiver.username} (ONLINE)`
+                      );
                     }
                   });
 

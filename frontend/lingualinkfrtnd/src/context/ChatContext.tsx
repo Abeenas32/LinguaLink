@@ -141,22 +141,51 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
       });
 
       // Update room's last message
-      setRooms(prev =>
-        prev.map(room =>
-          room.id === message.roomId
-            ? {
-                ...room,
-                messages: [...(room.messages || []), message],
-                lastMessage: {
-                  text: message.translatedText || message.text,
-                  createdAt: message.createdAt,
-                  senderId: message.senderId,
-                },
-                updatedAt: message.createdAt,
-              }
-            : room
-        )
-      );
+      // setRooms(prev =>
+      //   prev.map(room =>
+      //     room.id === message.roomId
+      //       ? {
+      //           ...room,
+      //           messages: [...(room.messages || []), message],
+      //           lastMessage: {
+      //             text: message.translatedText || message.text,
+      //             createdAt: message.createdAt,
+      //             senderId: message.senderId,
+      //           },
+      //           updatedAt: message.createdAt,
+      //         }
+      //       : room
+      //   )
+      // );
+      setMessages(prev => {
+        console.log('[ChatContext] Messages BEFORE:', prev.length);
+      
+        const exists = prev.some(m => m.id === message.id);
+      
+        if (exists) {
+          console.log('[ChatContext] Message already exists');
+          return prev;
+        }
+      
+        if (roomId === message.roomId) {
+          const next = [...prev, message];
+      
+          console.log('[ChatContext] ✅ Message ADDED to state:', {
+            messageId: message.id,
+            roomId: message.roomId,
+            totalMessages: next.length,
+          });
+      
+          return next;
+        }
+      
+        console.log('[ChatContext] ❌ Wrong room:', {
+          currentRoomId: roomId,
+          messageRoomId: message.roomId,
+        });
+      
+        return prev;
+      });
     };
 
     const handleUserTyping = (data: WebSocketMessage) => {
