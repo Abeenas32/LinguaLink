@@ -497,5 +497,5 @@
       });
     });
 
-    console.log("WebSocket server ready with HuggingFace translation");
+    console.log("WebSocket server ready with NVIDIA LLM translation");
   }

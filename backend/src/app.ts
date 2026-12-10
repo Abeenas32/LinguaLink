@@ -23,21 +23,14 @@ async function startServer() {
       console.log(`📡 API available at http://localhost:${PORT}`);
     });
 
-    // Pre-load translation model in background
-    console.log("\n📦 Initializing translation service...");
-    console.log("⏳ First-time setup: Downloading translation model (~300MB)");
-    console.log("⏳ This will take 2-5 minutes, please wait...\n");
-    
+    // Check translation service configuration (NVIDIA LLM API)
     await preloadTranslationModel();
-    
-    console.log("\n🎉 Translation model ready!");
-    console.log("✨ LinguaLink is fully operational!");
-    console.log("⚡ All translations will now be instant!\n");
+    console.log("✨ LinguaLink is fully operational!\n");
 
   } catch (error) {
-    console.error("\n❌ Failed to load translation model:", error);
-    console.log("⚠️  Server is running but translations may not work");
-    console.log("💡 Tip: Check your RAM (need at least 512MB available)\n");
+    console.error("\n❌ Translation service not configured:", error);
+    console.log("⚠️  Server is running but translations will not work");
+    console.log("💡 Tip: set NVIDIA_API_KEY in backend/.env\n");
   }
 }
 

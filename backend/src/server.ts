@@ -40,10 +40,10 @@ app.get("/health", (req: Request, res: Response) => {
     success: true,
     message: translationReady 
       ? "All systems operational" 
-      : "Server running, translation model loading...",
+      : "Server running, translation not configured (NVIDIA_API_KEY missing)",
     data: {
       server: "running",
-      translation: translationReady ? "ready" : "loading",
+      translation: translationReady ? "ready" : "not_configured",
       timestamp: new Date().toISOString()
     }
   });
