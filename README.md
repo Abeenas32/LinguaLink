@@ -19,8 +19,6 @@ LinguaLink is a full-stack chat app that translates every message before it reac
 - [WebSocket protocol](#websocket-protocol)
 - [Data model](#data-model)
 - [Testing](#testing)
-- [Deployment](#deployment)
-- [Development workflow](#development-workflow)
 - [Known issues and roadmap](#known-issues-and-roadmap)
 - [Troubleshooting](#troubleshooting)
 
@@ -516,49 +514,7 @@ In both terminals:
 | E6 | Protected pages | Log out, open `/dashboard` | Redirected to login |
 | E7 | Token expiry | Wait over 1 hour, send a message | Auth error; logging in again fixes it |
 
-## Deployment
 
-### Backend with Docker
-
-```bash
-cd backend
-docker build -t lingualink-backend -f dockerfile .
-docker run -p 3000:3000 --env-file .env lingualink-backend
-```
-
-Run migrations against the production database once per schema change:
-
-```bash
-npx prisma migrate deploy
-```
-
-### Hosting checklist (Render, Railway, Fly.io, …)
-
-- [ ] Set **all backend env vars** on the host: `DATABASE_URL`, `ACCESS_TOKEN_SECRET`, `NVIDIA_API_KEY`, `CLIENT_URL` (the deployed frontend URL), `NODE_ENV=production`. `.env` files are not deployed.
-- [ ] Build: `npm install && npm run build`. Start: `npm start`.
-- [ ] Run `npx prisma migrate deploy`.
-- [ ] Frontend: set `VITE_API_URL=https://<backend>` and `VITE_WS_URL=wss://<backend>`, then `npm run build` and serve `dist/`.
-- [ ] Open `https://<backend>/health` and confirm `translation: "ready"`.
-- [ ] Run `npm run test:translation` locally with the production key to confirm the model is still available.
-
-## Development workflow
-
-```
-main ── feature/<name> ── PR ── review ── merge
-```
-
-1. Branch from `main`: `git checkout -b feature/<short-name>`.
-2. Make the change. Run the backend with `npm run dev` and the frontend with `npm run dev`.
-3. Check your work:
-   - Backend type-check: `cd backend && npx tsc --noEmit`
-   - Frontend lint: `cd frontend/lingualinkfrtnd && npm run lint`
-   - If you touched translation: `cd backend && npm run test:translation`
-   - Run the relevant manual test cases above (A-, W-, E- tables)
-4. If you changed `schema.prisma`: `npx prisma migrate dev --name <change>` and commit the migration folder.
-5. Commit with a conventional prefix, as the history already does: `feat:`, `fix:`, `chore:`, `docs:`.
-6. Open a pull request to `main`.
-
-**Never commit secrets.** `backend/.env` is git-ignored. Keep API keys out of the frontend `.env` entirely (see [Known issues](#known-issues-and-roadmap)).
 
 ### Useful scripts
 
